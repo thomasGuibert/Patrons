@@ -2,6 +2,8 @@ import type { StaticImageData } from "next/image";
 import boleroF from "../vignettes/femme/bolero_fiche.png";
 import bonnetBainF from "../vignettes/femme/bonnet_bain_fiche.png";
 import ponchoBainF from "../vignettes/femme/poncho_bain_fiche.png";
+import capeH from "../vignettes/homme/cape_fiche.png";
+import guetreH from "../vignettes/homme/guetre_fiche.png";
 import fondBaseMailleF from "../vignettes/femme/fond_base_maille_fiche.png";
 import fondBaseMaillePlancheF from "../vignettes/femme/fond_base_maille_planche.png";
 import fondPantalonDroitF from "../vignettes/femme/fond_pantalon_droit_fiche.png";
@@ -113,6 +115,49 @@ export const patrons: Patron[] = [
       { libelle: "Longueurs", valeur: "Petit (mi-cuisse), normal (au-dessus du genou), grand (sous le genou), tracées sur le patron" },
       { libelle: "Tissu", valeur: "Éponge de coton bouclée, 350 à 450 g/m²" },
       { libelle: "Fournitures", valeur: "Cordon de capuche 1,30 m, biais 70 cm" },
+    ],
+  },
+  {
+    slug: "cape",
+    nom: "Cape à capuche",
+    famille: "vetement",
+    ref: "Réf. 106",
+    resume: "Cape demi-cercle d'une seule pièce, capuche doublée, fermée au cou par une broche.",
+    gammes: ["homme"],
+    sansSurMesure: true,
+    vignette: { homme: capeH },
+    description:
+      "Une cape en demi-cercle coupée d'une seule pièce, sans aucune couture : le tissu se plie dans la largeur, le pli fait le milieu dos. Les deux bords du devant se rejoignent bord à bord, tenus au cou par une broche ou une agrafe. Capuche profonde, doublée d'un tissu contrastant. La longueur dépend de la largeur du tissu : en 150 cm, la cape descend à mi-mollet.",
+    mesures: ["encolure", "hauteurNuqueSol"],
+    saisie: ["encolure", "hauteurNuqueSol"],
+    caracteristiques: [
+      { libelle: "Pièces", valeur: "Cape au pli (une seule pièce), capuche ×2, doublure de capuche ×2" },
+      { libelle: "Tissu", valeur: "Drap ou laine bouillie, 350 à 450 g/m², en 150 cm de large : environ 3 m" },
+      { libelle: "Doublure", valeur: "Capuche : 0,45 m de tissu léger (coton, lin, viscose)" },
+      { libelle: "Fournitures", valeur: "Broche ou agrafe en cuir" },
+      { libelle: "Coutures", valeur: "1 cm comprises, rentré de 3 cm au devant, ourlet de 1,5 cm ; bords francs possibles en laine bouillie" },
+    ],
+  },
+  {
+    slug: "guetre",
+    nom: "Guêtres lacées",
+    famille: "vetement",
+    ref: "Réf. 107",
+    resume: "Guêtres en cuir souple, lacées sur le côté, portées par-dessus la chaussure et le bas du pantalon.",
+    gammes: ["homme"],
+    sansSurMesure: true,
+    tailleUnique: "Pour un mollet de 38 à 42 cm et une cheville de 28 cm, mesurés par-dessus le pantalon : le laçage s'ajuste.",
+    vignette: { homme: guetreH },
+    description:
+      "Une paire de guêtres d'une seule pièce chacune, lacées sur le côté extérieur. Elles couvrent le haut de la chaussure et montent sous le genou, en serrant le bas d'un pantalon large qui blouse dessus. Coupées avec de l'aisance à la cheville, elles restent souples et plissent au lieu de mouler la jambe.",
+    mesures: [],
+    saisie: [],
+    caracteristiques: [
+      { libelle: "Pièces", valeur: "Guêtre ×2, en miroir" },
+      { libelle: "Matière", valeur: "Cuir souple (chèvre, 1 à 1,2 mm) : la paire tient dans 50 × 45 cm ; ou toile épaisse doublée" },
+      { libelle: "Hauteur", valeur: "24 cm, du coup de pied à quelques centimètres sous le genou" },
+      { libelle: "Fournitures", valeur: "Œillets tous les 2,5 cm, lacet de 1,5 m par guêtre" },
+      { libelle: "Coutures", valeur: "Bords francs, sans marge" },
     ],
   },
   {

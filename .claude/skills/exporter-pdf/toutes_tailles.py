@@ -19,6 +19,7 @@ PATRONS = {
     'fond_base_maille': ('fond-base-maille', 'Fond de base maille'),
     'bolero': ('bolero', 'Boléro'),
     'poncho_bain': ('poncho-bain', 'Poncho de bain'),
+    'cape': ('cape', 'Cape à capuche'),
 }
 GAMMES = ('femme', 'homme')
 

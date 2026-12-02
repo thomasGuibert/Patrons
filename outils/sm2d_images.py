@@ -116,10 +116,11 @@ class Patron:
                     return math.dist(noms[a], noms[b]) if m.group(1) == 'Line' else angle_de(noms[a], noms[b])
         raise KeyError(f'symbole inconnu : {nom}')
 
-    FONCTIONS = {'sqrt': math.sqrt, 'sin': lambda a: math.sin(math.radians(a)),
-                 'cos': lambda a: math.cos(math.radians(a)), 'tan': lambda a: math.tan(math.radians(a)),
-                 'asin': lambda x: math.degrees(math.asin(x)), 'acos': lambda x: math.degrees(math.acos(x)),
-                 'atan': lambda x: math.degrees(math.atan(x)), 'abs': abs, 'min': min, 'max': max,
+    # comme Seamly : sin, cos, tan… en radians ; sinD, cosD, tanD en degrés
+    FONCTIONS = {'sqrt': math.sqrt, 'sin': math.sin, 'cos': math.cos, 'tan': math.tan,
+                 'sinD': lambda a: math.sin(math.radians(a)), 'cosD': lambda a: math.cos(math.radians(a)),
+                 'tanD': lambda a: math.tan(math.radians(a)),
+                 'asin': math.asin, 'acos': math.acos, 'atan': math.atan, 'abs': abs, 'min': min, 'max': max,
                  'round': round, 'pi': math.pi}
 
     def eval(self, f, ctx=None):
@@ -532,10 +533,11 @@ def dessiner_vignette(p, base, sortie, taille_px=800, fond='#f6f1e7', papier='#f
     """Vignette carrée : pièces seules, sans texte ni cotes (le carré de contrôle est exclu)."""
     items = []
     for bloc, piece, contour, largeur in p.pieces():
-        if piece.get('seamAllowance') != 'true':
+        # sans marge : le carré de contrôle (sans droit-fil) est exclu, une pièce à bords francs (cuir) gardée
+        if piece.get('seamAllowance') != 'true' and piece.find('grainline') is None:
             continue
         pts, w = assembler(contour)
-        sa = marge(pts, w) if largeur > 0 else pts
+        sa = marge(pts, w) if largeur > 0 and piece.get('seamAllowance') == 'true' else pts
         q = piece.find('data')
         items.append((pts, sa, piece.get('name'), q.get('quantity', '1') if q is not None else '1',
                       q is not None and q.get('onFold') == 'true'))
@@ -726,6 +728,10 @@ def vues_dessin(p):
         return dessin.pantalon(p)
     if {'Q0', 'cA', 'mA', 'Fnd'} <= noms:
         return dessin.poncho(p)
+    if {'N0', 'NB', 'HB', 'cA'} <= noms:
+        return dessin.cape(p)
+    if {'LT', 'RT', 'LA', 'RA', 'Mc'} <= noms:
+        return dessin.guetre(p)
     return None
 
 
