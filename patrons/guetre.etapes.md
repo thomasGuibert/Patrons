@@ -39,8 +39,8 @@ Aucune marge : le cuir ne s'effiloche pas. Le haut se monte **par recouvrement**
 froncé se glisse sous le cuir et on surpique à 3 mm du bord.
 
 La courbe du bas est symétrique par rapport à son milieu : deux guêtres tête-bêche s'emboîtent par
-le bas. La paire tient dans 2 × 24 + 2 = 50 cm de haut sur 40,5 cm de large. Avec 25 cm de haut,
-il faudrait 52 cm.
+le bas. La paire tient dans 2 × 24 = 48 cm de haut sur 40,5 cm de large, soit 2 cm de marge dans un morceau de
+50 cm. Avec 25 cm de haut, il faudrait les 50 cm pile, sans marge pour un défaut du cuir.
 
 Retourner le patron pour la seconde guêtre (laçage côté extérieur des deux jambes).
 
