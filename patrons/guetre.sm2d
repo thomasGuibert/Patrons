@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pattern>
 <!--Généré par un script (fil Concevoir l'ensemble médiéval), puis modifiable dans Seamly2D.-->
-<version>0.7.4</version><unit>cm</unit><description/><notes/><patternLabel><line alignment="1" bold="true" italic="false" sfIncrement="3" text="GUÊTRE"/><line alignment="4" bold="false" italic="true" sfIncrement="0" text="Sur mesure Thomas"/><line alignment="4" bold="false" italic="false" sfIncrement="0" text="%pName%"/></patternLabel><measurements>../mesures/homme/T44.smms</measurements><variables><variable description="Tour du mollet en haut de la guêtre (par-dessus le pantalon)" formula="40" name="#tour_haut"/>
+<version>0.7.4</version><unit>cm</unit><description/><notes/><patternLabel><line alignment="1" bold="true" italic="false" sfIncrement="3" text="GUÊTRE"/><line alignment="4" bold="false" italic="true" sfIncrement="0" text="Taille unique"/><line alignment="4" bold="false" italic="false" sfIncrement="0" text="%pName%"/></patternLabel><measurements>../mesures/homme/T44.smms</measurements><variables><variable description="Tour du mollet en haut de la guêtre (par-dessus le pantalon)" formula="40" name="#tour_haut"/>
 <variable description="Tour de cheville au plus fin (par-dessus le pantalon)" formula="28" name="#tour_cheville"/>
 <variable description="Tour autour de la chaussure, au bout de ses lacets" formula="41" name="#tour_bas"/>
 <variable description="Hauteur de la guêtre, du bas au haut" formula="24" name="#hauteur"/>

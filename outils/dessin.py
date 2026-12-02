@@ -120,7 +120,8 @@ def rendre(vues, chemin_base, taille_px=800, style='papier', ax=None, legendes=F
         for f in v.piqures:
             ax.plot(*zip(*f), color=st['piqure'], lw=lw * 0.5, linestyle=(0, (3, 2.5)), zorder=3)
     if legendes:
-        for v, txt in zip(places, ('devant', 'dos')):
+        for v, w, txt in zip(places, vues, ('devant', 'dos')):
+            txt = getattr(w, 'legende', txt)
             xmin, xmax, ymin, _ = v.bornes()
             ax.text((xmin + xmax) / 2, ymin - cote * 0.03, txt, ha='center', va='top',
                     fontsize=taille_px / 62 * (1.15 if 'legende' in st else 1), color=st['trait'],
@@ -363,3 +364,84 @@ def poncho(p):
         d.piqure([(bas_s[0] * -1 + 0.4, bas_c[1] + 2), (-bas_s[0] * -1 - 0.4, bas_c[1] + 2)])
         vues.append(d)
     return vues
+
+
+# ---------------- cape à capuche ----------------
+def cape(p):
+    """Cape en demi-cercle portée, capuche baissée : devant (bords qui se touchent, broche) et dos."""
+    N = {n: q for n, q in p.points.values()}
+    r_enc = math.dist(N['O'], N['N0'])
+    L = math.dist(N['N0'], N['H0'])
+    haut_cap = math.dist(N['cA'], N['cF'])
+    larg_cap = math.dist(N['cA'], N['cR0'])
+    ep = r_enc * 1.45            # demi-largeur aux épaules
+    bas = L * 0.42               # demi-largeur du bas, vue de face (les plis tombent vers l'avant et l'arrière)
+    vues = []
+    for face in ('devant', 'dos'):
+        d = Dessin()
+        cou = 0.0
+        demi = lisse([(0, cou), (-r_enc * 0.55, cou + 0.5), (-ep * 0.8, -4), (-ep, -9),
+                      (-ep * 1.35, -L * 0.3), (-bas * 0.92, -L * 0.75), (-bas, -L + 3)], 10)
+        ourlet = lisse([(-bas, -L + 3), (-bas * 0.5, -L - 1), (0, -L - 1.5)], 8)
+        corps = demi + ourlet[1:]
+        if face == 'dos':
+            # capuche rabattue dans le dos, derrière le corps de la cape
+            d.forme(corps + list(reversed(miroir(corps)))[1:-1])
+            cap = lisse([(-r_enc * 0.6, cou + 1.5), (-larg_cap * 0.5, -haut_cap * 0.35),
+                         (-larg_cap * 0.38, -haut_cap * 0.75), (0, -haut_cap * 0.88)], 12)
+            d.forme(cap + list(reversed(miroir(cap)))[1:])
+            d.ligne([(0, cou + 1), (0, -haut_cap * 0.88)])
+            # plis du dos
+            for x in (-bas * 0.55, -bas * 0.2, bas * 0.2, bas * 0.55):
+                d.ligne([(x * 0.25, -haut_cap * 0.95), (x, -L * 0.98)])
+        else:
+            # capuche baissée : on la voit autour du cou, derrière
+            cap = lisse([(-r_enc * 0.55, cou + 0.5), (-r_enc * 1.1, cou + 4), (-r_enc * 0.5, cou + 7), (0, cou + 7.5)], 10)
+            d.forme(cap + list(reversed(miroir(cap)))[1:])
+            for sg in (-1, 1):
+                pan = [(sg * x, y) for x, y in corps]
+                d.forme(pan if sg < 0 else list(reversed(pan)))
+            d.ligne([(0, cou), (0, -L - 1.5)])
+            # broche au cou
+            d.forme([(math.cos(t / 12 * math.pi) * 1.6, -2.5 + math.sin(t / 12 * math.pi) * 1.6) for t in range(25)])
+            for x in (-bas * 0.6, -bas * 0.3, bas * 0.3, bas * 0.6):
+                d.ligne([(x * 0.3, -L * 0.25), (x, -L * 0.98)])
+        d.legende = face
+        vues.append(d)
+    return vues
+
+
+# ---------------- guêtre ----------------
+def guetre(p):
+    """Une guêtre portée sur la chaussure, vue du côté extérieur : laçage, cuir souple qui plisse."""
+    N = {n: q for n, q in p.points.values()}
+    h = math.dist(N['O'], N['Mh'])
+    hc = math.dist(N['O'], N['Mc'])
+    lt = math.dist(N['LT'], N['RT']) / math.pi      # diamètre de la jambe en haut
+    lc = math.dist(N['LA'], N['RA']) / math.pi
+    lb = math.dist(N['L0'], N['R0']) / math.pi
+    d = Dessin()
+    # chaussure : talon à gauche, bout arrondi à droite
+    tige = lisse([(-lb * 0.55, -4.5), (-lb * 0.62, -1), (-lb * 0.5, 2)], 6)
+    dessus = lisse([(lb * 0.6, 2), (lb * 1.3, 0.5), (lb * 2.0, -0.8), (lb * 2.35, -2.5), (lb * 2.3, -4.5)], 10)
+    d.forme(tige + dessus + [(-lb * 0.55, -4.5)])
+    d.forme([(-lb * 0.62, -4.5), (lb * 2.32, -4.5), (lb * 2.3, -6), (-lb * 0.62, -6)])
+    # guêtre : arrière à gauche, devant à droite (le bas descend sur le cou-de-pied)
+    g = lisse([(-lt / 2, h), (-lc / 2 - 0.3, hc + 2), (-lb / 2, 1.5)], 8)
+    dr = lisse([(lb / 2 + 3, -1), (lc / 2 + 0.3, hc + 2), (lt / 2, h)], 8)
+    d.forme(g + dr + [(lt / 2, h)])
+    # laçage côté extérieur, un peu vers l'avant
+    xl = lambda y: (lc / 2) * 0.25
+    ys = [h - 2 - i * (h - 4) / 7 for i in range(8)]
+    d.ligne([(xl(0) - 0.8, ys[0]), (xl(0) - 0.8, ys[-1])])
+    for a, b in zip(ys, ys[1:]):
+        d.ligne([(xl(0) - 1.5, a), (xl(0) + 1.5, b)])
+        d.ligne([(xl(0) + 1.5, a), (xl(0) - 1.5, b)])
+    d.ligne([(xl(0) - 1.5, ys[-1]), (xl(0) - 3, ys[-1] - 4)])
+    d.ligne([(xl(0) + 1.5, ys[-1]), (xl(0) + 2.5, ys[-1] - 4.5)])
+    # plis du cuir à la cheville
+    for k, y in enumerate((hc - 1, hc + 1.5, hc + 4)):
+        d.ligne(lisse([(-lc / 2 + 0.8, y), (0, y + 0.8 - k * 0.3), (lc / 2 - 0.5, y - 0.4)], 6))
+    d.piqure([(-lt / 2 + 0.4, h - 0.5), (lt / 2 - 0.4, h - 0.5)])
+    d.legende = 'côté extérieur'
+    return [d]

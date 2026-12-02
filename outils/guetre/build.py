@@ -61,4 +61,4 @@ b.piece('Guêtre', [('p', 'LT', dict(sa=(0, 0))), ('p', 'T1', N), ('p', 'T2', N)
                   lignes=('Paire en miroir. Bords francs, sans marge.', 'Flèche : sens qui s\'étire le moins.')))
 
 with open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'patrons', 'guetre.sm2d'), 'w') as out:
-    out.write(f.xml('GUÊTRE').replace('fil Bases chaîne et trame femme', 'fil Concevoir l\'ensemble médiéval').replace('T%size%', 'Sur mesure Thomas'))
+    out.write(f.xml('GUÊTRE').replace('fil Bases chaîne et trame femme', 'fil Concevoir l\'ensemble médiéval').replace('T%size%', 'Taille unique'))
