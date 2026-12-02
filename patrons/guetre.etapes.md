@@ -15,11 +15,12 @@ Matière : cuir de chèvre (1,2 à 1,5 mm), morceau de Thomas d'environ 44-45 ×
 | `#tour_bas` | 41 | Autour de la chaussure, au bout de ses lacets |
 | `#hauteur` | 24 | Hauteur (25 voulus ; 24 pour couper la paire dans 50 cm, voir plus bas) |
 | `#h_cheville` | 7 | Hauteur de la cheville au plus fin, depuis le bas |
-| `#aisance` | 1 | La guêtre se serre au laçage |
+| `#aisance` | 1 | Au mollet et sur la chaussure : la guêtre se serre au laçage |
+| `#aisance_cheville` | 6 | À la cheville : guêtre souple qui plisse, pas moulante (image de référence, 2026-12-02) |
 | `#ecart` | 1,5 | Écart entre les bords lacés |
 | `#creux_avant` | 2 | Le bas descend de 2 cm devant (cou-de-pied), remonte de 2 cm derrière (talon) |
 
-Largeur de la pièce à chaque hauteur : tour + aisance − écart (39,5 en haut, 27,5 à la cheville,
+Largeur de la pièce à chaque hauteur : tour + aisance − écart (39,5 en haut, 32,5 à la cheville,
 40,5 en bas).
 
 ## Tracé

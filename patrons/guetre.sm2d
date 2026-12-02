@@ -6,10 +6,11 @@
 <variable description="Tour autour de la chaussure, au bout de ses lacets" formula="41" name="#tour_bas"/>
 <variable description="Hauteur de la guêtre, du bas au haut" formula="24" name="#hauteur"/>
 <variable description="Hauteur de la cheville au plus fin, depuis le bas" formula="7" name="#h_cheville"/>
-<variable description="Aisance : la guêtre se serre au laçage" formula="1" name="#aisance"/>
+<variable description="Aisance au mollet et sur la chaussure : la guêtre se serre au laçage" formula="1" name="#aisance"/>
+<variable description="Aisance à la cheville : la guêtre ne colle pas, le cuir a la place de plisser (image de référence)" formula="6" name="#aisance_cheville"/>
 <variable description="Écart entre les deux bords lacés, pour pouvoir serrer" formula="1.5" name="#ecart"/>
 <variable description="Demi-largeur en haut" formula="(#tour_haut+#aisance-#ecart)/2" name="#demi_haut"/>
-<variable description="Demi-largeur à la cheville" formula="(#tour_cheville+#aisance-#ecart)/2" name="#demi_cheville"/>
+<variable description="Demi-largeur à la cheville" formula="(#tour_cheville+#aisance_cheville-#ecart)/2" name="#demi_cheville"/>
 <variable description="Demi-largeur en bas" formula="(#tour_bas+#aisance-#ecart)/2" name="#demi_bas"/>
 <variable description="Le bas descend de 2 cm devant (cou-de-pied) et remonte de 2 cm derrière (talon)" formula="2" name="#creux_avant"/></variables>
 <draftBlock name="Guêtre"><calculation><point id="1" name="O" type="single" mx="0.132292" my="0.264583" showPointName="true" x="0" y="0"/>
