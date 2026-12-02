@@ -1,0 +1,40 @@
+# Contrôles de cohérence de la cape : python3 outils/coherence/coherence.py cape
+# Un tronçon = [pièce, point de départ, point d'arrivée], le long de la ligne de couture, par le
+# plus court des deux chemins. Points de chaque pièce : python3 outils/coherence/pieces.py patrons/cape.sm2d
+
+gammes = ["homme"]
+profils = false     # pas encore de profils sur mesure homme
+
+# --- 1. Courbes sans angle (raccords entre tronçons : une fois cousus)
+
+[[courbe]]
+nom = "Encolure"
+troncons = [["1. Devant", "N0", "N1"], ["2. Dos", "D1", "D0"]]
+pli_fin = true      # milieu dos au pli
+
+[[courbe]]
+nom = "Bas"
+troncons = [["1. Devant", "H0", "H1"], ["2. Dos", "DH1", "DH0"]]
+pli_fin = true
+
+# le plus court chemin de cF à cB passe par le bord visage : deux tronçons, vérifiés à part
+[[courbe]]
+nom = "Milieu dos de capuche, haut"
+troncons = [["3. Capuche", "cF", "cR"]]
+
+[[courbe]]
+nom = "Milieu dos de capuche, bas"
+troncons = [["3. Capuche", "cR", "cB"]]
+
+# --- 3 et 4. Coutures (a et b se cousent ensemble, du premier point au dernier)
+
+[[couture]]
+nom = "Côté (devant sur dos)"
+a = [["1. Devant", "N1", "H1"]]
+b = [["2. Dos", "D1", "DH1"]]
+
+[[couture]]
+nom = "Capuche et encolure"
+# demi-capuche : du milieu devant au milieu dos
+a = [["1. Devant", "N0", "N1"], ["2. Dos", "D1", "D0"]]
+b = [["3. Capuche", "cA", "cB"]]
