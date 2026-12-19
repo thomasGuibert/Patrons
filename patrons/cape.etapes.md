@@ -11,8 +11,10 @@ doublée. Dossier technique et gamme de montage : `patrons/cape.dossier.toml`.
 
 - 2026-12-02 : demi-cercle d'une seule pièce, au pli du milieu dos.
 - 2026-12-19 (Thomas) : le demi-cercle ne ferme pas devant, une fois porté. Passage à un
-  **trois-quarts de cercle en trois pièces** (dos, deux côtés), coutures aux épaules, **1 m sous
+  **trois-quarts de cercle en trois pièces** égales, coutures derrière les épaules, **1 m sous
   le cou**, dans une moleskine de 300 × 140 cm.
+- 2026-12-19 (Thomas) : coutures sur le haut des épaules. Dos d'un demi trois-quarts (135°), deux
+  devants de 67,5° ; 98 cm pour tenir dans 3 m. Plan de traçage ajouté.
 
 ## Choix de modèle (à valider à l'essayage)
 
@@ -20,53 +22,65 @@ doublée. Dossier technique et gamme de montage : `patrons/cape.dossier.toml`.
 | --- | --- | --- |
 | `#encolure` | tour de cou + 4 = 42 | La cape passe sur le col officier de la tunique. |
 | `#r_enc` | encolure / (1,5 π) = 8,9 | Trois-quarts de cercle : l'encolure fait les trois quarts d'un tour de ce rayon. |
-| `#longueur` | 100 | Demande de Thomas : 1 m sous le cou, sous le genou. |
-| `#rayon` | `#r_enc` + `#longueur` = 108,9 | Rayon du bas. |
+| `#longueur` | 98 | Thomas voulait 1 m ; 98 est le plus long qui tient dans 3 m de 140 avec ces trois pièces. |
+| `#rayon` | `#r_enc` + `#longueur` = 106,9 | Rayon du bas. |
 | `#haut_cap` | stature × 0,21 + 3 = 38,7 | Capuche profonde, qui couvre le front. |
 | `#prof_cap` | tour de cou × 0,75 + 3 = 31,5 | Profondeur, du bord du visage à l'arrière de la tête. |
 
-Trois quarts de cercle égaux : chacun porte un tiers de l'encolure (14 cm en 44). Les coutures
-tombent juste derrière le haut de l'épaule (au tiers de la demi-encolure depuis le milieu dos),
-pas sur l'épaule même : des pièces inégales ne s'emboîteraient plus dans la laize. Un
-trois-quarts suffit pour que les deux devants tombent bord à bord ; un cercle complet ne tient pas
-dans 3 m à cette longueur.
+Découpe 67,5° + 135° + 67,5° à plat (Thomas, 2026-12-19) : une fois portée, les 270° à plat font
+360° autour du cou. Chaque devant porte un quart de l'encolure et le dos la moitié : les coutures
+tombent **sur le haut de l'épaule**. (180 + 45 + 45 les aurait mises 4 cm devant l'épaule ; trois
+pièces égales, 2 cm derrière.)
 
 Fermeture : broche ou agrafe au milieu devant, à l'encolure, sans croisure.
 
 ## Coupe
 
-`outils/cape/plan_coupe.py <laize> <longueur> <cape_pieces.svg> <image>` place les pièces exportées
-(lignes de coupe) et donne la longueur utilisée. Plan en 140 cm : `patrons/cape.plan-coupe.png`.
+`outils/cape/plan_coupe.py <cape_pieces.svg> <laize> <longueur> <image>` place les pièces exportées
+(lignes de coupe) en gardant leur droit fil et donne la longueur utilisée. Plan en 140 cm :
+`patrons/cape.plan-coupe.png`.
 
-- Une seule épaisseur, endroit dessus. Les trois quarts de cercle tête-bêche : côté, dos retourné,
-  côté retourné sur sa bissectrice (miroir). **291,5 cm utilisés en 140 × 300** (lisière de 1 cm),
-  capuches comprises dans les chutes.
-- Droit fil : le premier côté a son milieu devant le long de la lisière, le second en travers ; le
-  dos a une couture d'épaule en droit fil. D'où le droit-fil thermocollant sur les deux bords du
-  devant (même tenue des deux côtés).
-- **Tissu lavé avant la mesure** (coton) : à 100 cm, il faut au moins 292 × 139 cm. Plus étroit,
-  ça ne tient plus : en 136 de laize, 98 cm sans la capuche, 94 cm avec (essais du 2026-12-19). Le
-  rétrécissement en largeur coûte plus que celui en longueur.
-- **Sens du gratté** : les pièces tête-bêche sont tournées de 180°. Sur un tissu à sens (moleskine
+- Une seule épaisseur, endroit dessus. **285 cm utilisés en 140 × 300** (lisière de 1 cm),
+  capuches comprises.
+- Droit fil : les deux devants ont leur milieu devant le long d'une lisière (le second retourné).
+  Le dos, large de 2 m, ne tient pas droit dans 140 : il est posé de biais, une couture d'épaule à
+  15° du droit fil (flèche `grain_rot=105`, parallèle aux lisières sur le plan), son milieu dos à
+  52,5°, presque plein biais. Il s'allongera plus au milieu dos qu'aux épaules : l'égalisation après
+  24 h de suspension le rattrape.
+- 99 cm de long demanderait 301 cm, 100 cm 306 cm.
+- **Tissu lavé avant la mesure** (coton) : il faut au moins 286 × 139 cm.
+- **Sens du gratté** : le dos est tourné par rapport aux devants. Sur un tissu à sens (moleskine
   grattée, velours), vérifier la teinte dans les deux sens avant de couper.
+
+## Plan de traçage
+
+`outils/cape/plan_tracage.py <taille> <image>` dessine les deux portions de cercle cotées
+(`patrons/cape.plan-tracage.png`, en 44), pour les tracer à la craie au mètre ruban tenu au centre
+plutôt que d'imprimer 2 m² de patron : rayons de couture et de coupe, cordes de contrôle à 100 cm
+du centre, droit fil (dos : 15° depuis une couture d'épaule), coutures. La capuche s'imprime (pièce 3).
+
+Ancienne toile du demi-cercle (rayon d'encolure 13,4, plus longue) : elle peut servir au dos
+seulement, centre abaissé d'environ 8 cm le long du milieu dos, pour que la nouvelle encolure, plus
+petite, tombe dans le tissu jusqu'aux coutures d'épaule (7 cm suffisent au calcul, 1 cm de marge) ;
+les devants sont à retracer.
 
 ## 1. Dos (×1)
 
 1. O2 : centre du cercle (hors pièce).
-2. DA, DM, DB : encolure de rayon `#r_enc` à 270°, 315° (milieu dos, cran) et 360°.
+2. DA, DM, DB : encolure de rayon `#r_enc` à 270°, 337,5° (milieu dos, cran) et 405°.
 3. HA, HM, HB : bas, rayon `#rayon`, aux mêmes angles.
 4. Coutures d'épaule DA HA et DB HB, droites. Encolure et bas : arcs de cercle (Bézier, poignées
    4/3·tan(angle/4)·rayon, écart au cercle < 0,01 cm).
 
-## 2. Côté (×2, en miroir)
+## 2. Devant (×2, en miroir)
 
 1. O : centre du cercle (hors pièce).
-2. N0 (milieu devant, 270°), NS (couture d'épaule, 360°) à `#r_enc` ; H0, HS au bas.
+2. N0 (milieu devant, 270°), NS (couture d'épaule, 337,5°) à `#r_enc` ; H0, HS au bas.
 3. Milieu devant N0 H0 et couture d'épaule NS HS, droits ; encolure et bas en arcs.
 
 ## 3. Capuche (×2 tissu, ×2 doublure)
 
-- cA cB = demi-encolure de la cape ; cran cE à `#encolure`/3 depuis cA, sur la couture d'épaule ;
+- cA cB = demi-encolure de la cape ; cran cE à `#encolure`/4 depuis cA, sur la couture d'épaule ;
   cB sur le cran du milieu dos DM.
 - cA cF = bord visage, `#haut_cap` ; cR à `#prof_cap` de cA, à mi-hauteur ;
 - milieu dos cF–cR–cB : horizontal au sommet, vertical à l'arrière, rentrant vers la nuque.
@@ -94,12 +108,12 @@ connaissances de tailleur du projet :
 ## Contrôles
 
 `python3 outils/coherence/coherence.py cape --seamly` : encolure et bas sans angle au raccord
-côté/dos, coutures d'épaule de même longueur, capuche sur encolure à 0,00 cm, crans en vis-à-vis,
+devant/dos, coutures d'épaule de même longueur, capuche sur encolure à 0,00 cm, crans en vis-à-vis,
 dans les six tailles ; calcul hors Seamly identique à l'export Seamly Linux (0,0 mm).
 
 ## Questions ouvertes
 
 1. Stature : le tableau homme donne 170 cm dans toutes les tailles ; la longueur est fixée à
-   100 cm, à ajuster avec la hauteur nuque-sol réelle.
+   98 cm, à ajuster avec la hauteur nuque-sol réelle.
 2. Teinte de la moleskine dans les deux sens (test de Thomas).
 3. Capuche : taille à vérifier à l'essayage (toile).
