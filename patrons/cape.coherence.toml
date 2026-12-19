@@ -6,30 +6,34 @@ gammes = ["homme"]
 profils = false     # pas encore de profils sur mesure homme
 
 # --- 1. Courbes sans angle (raccords entre tronçons : une fois cousus)
+# Côté puis dos entier : le raccord de l'autre côté est le même, par symétrie.
 
 [[courbe]]
 nom = "Encolure"
-troncons = [["1. Cape", "N0", "NB"]]
-pli_fin = true      # milieu dos au pli
+troncons = [["2. Côté", "N0", "NS"], ["1. Dos", "DA", "DB"]]
 
 [[courbe]]
 nom = "Bas"
-troncons = [["1. Cape", "H0", "HB"]]
-pli_fin = true
+troncons = [["2. Côté", "H0", "HS"], ["1. Dos", "HA", "HB"]]
 
 # le plus court chemin de cF à cB passe par le bord visage : deux tronçons, vérifiés à part
 [[courbe]]
 nom = "Milieu dos de capuche, haut"
-troncons = [["2. Capuche", "cF", "cR"]]
+troncons = [["3. Capuche", "cF", "cR"]]
 
 [[courbe]]
 nom = "Milieu dos de capuche, bas"
-troncons = [["2. Capuche", "cR", "cB"]]
+troncons = [["3. Capuche", "cR", "cB"]]
 
 # --- 3 et 4. Coutures (a et b se cousent ensemble, du premier point au dernier)
 
 [[couture]]
+nom = "Épaule"
+a = [["2. Côté", "NS", "HS"]]
+b = [["1. Dos", "DA", "HA"]]
+
+[[couture]]
 nom = "Capuche et encolure"
 # demi-capuche : du milieu devant au milieu dos
-a = [["1. Cape", "N0", "NB"]]
-b = [["2. Capuche", "cA", "cB"]]
+a = [["2. Côté", "N0", "NS"], ["1. Dos", "DA", "DM"]]
+b = [["3. Capuche", "cA", "cB"]]

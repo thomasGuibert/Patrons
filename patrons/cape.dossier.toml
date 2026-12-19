@@ -1,0 +1,204 @@
+# Dossier technique de la cape : pages ajoutées devant les pièces dans le PDF.
+# Lu par .claude/skills/exporter-pdf/dossier.py ; {couture} est remplacé par la valeur de couture du
+# .sm2d (1 cm). Les autres valeurs sont écrites en clair (rentré du devant 3 cm, ourlet 2 cm).
+# Texte public : ne jamais citer l'outil de tracé ni les sources de patronage.
+# Choix de montage : base de connaissances de tailleur du projet (piqûres de soutien, couture
+# bordée des vêtements non doublés, presser sans glisser les biais, tolérances ± 5 mm).
+
+titre = "Cape à capuche"
+reference = "Réf. 106"
+description = """Une cape en trois-quarts de cercle, à capuche doublée, qui tombe à un mètre sous le \
+cou. Trois pièces égales, un dos et deux côtés, assemblées juste derrière les épaules : les deux \
+devants tombent bord à bord jusqu'en bas et se ferment au cou par une broche ou une agrafe. \
+L'intérieur des coutures est bordé, pour rester net quand on rejette un pan sur l'épaule."""
+mesures = ["neck_circ", "height"]
+
+[technique]
+machines = ["Piqueuse (point droit et zigzag)", "Fer vapeur, pattemouille, serviette éponge"]
+points = ["Point droit (301)", "Point invisible à la main (103)"]
+points_cm = "3 à 4"
+temps = "5 h"
+
+[matieres]
+defaut = "Tissu"
+
+[coupe]
+laize = 140
+texte = """Les valeurs de couture sont comprises dans le patron : {couture} cm aux coutures et à \
+l'encolure, 3 cm au bord du devant (rentré), 2 cm à l'ourlet du bas. Lavez et séchez le tissu \
+avant de le mesurer et de le couper. Coupez sur une seule épaisseur, endroit dessus, en suivant le \
+plan de coupe : les trois quarts de cercle s'emboîtent tête-bêche dans 3 m de tissu en 140 cm. Le \
+premier côté se pose milieu devant le long de la lisière ; le second se coupe patron retourné, \
+milieu devant en travers du tissu. Le dos se pose une couture d'épaule le long de la lisière. Les \
+deux moitiés de capuche se coupent l'une patron à l'endroit, l'autre retourné, puis deux fois dans \
+la doublure de la même façon. Marquez chaque cran d'une entaille de 3 mm au plus."""
+
+[[materiel]]
+nom = "Machine à coudre, avec point zigzag"
+[[materiel]]
+nom = "Fer vapeur, pattemouille, serviette éponge (pour ne pas écraser un tissu gratté)"
+[[materiel]]
+nom = "Ciseaux de coupe, épingles ou pinces, aiguille à main"
+[[materiel]]
+nom = "Craie, mètre ruban, cintre large ou mannequin"
+
+[[fournitures]]
+designation = "Tissu"
+renseignement = "moleskine, drap de laine ou laine bouillie, 300 à 450 g/m², lavé avant la coupe"
+quantite = "3 m en 140 cm (en 150 cm : même métrage)"
+[[fournitures]]
+designation = "Doublure de capuche"
+renseignement = "coton ou lin léger, aussi pour les biais des coutures et de l'encolure"
+quantite = "0,7 m en 140 cm"
+[[fournitures]]
+designation = "Droit-fil thermocollant"
+renseignement = "ruban thermocollant de 10 mm, pour les bords du devant"
+quantite = "2,2 m"
+[[fournitures]]
+designation = "Fermeture"
+renseignement = "une broche, ou une agrafe en cuir à coudre"
+quantite = "1"
+[[fournitures]]
+designation = "Fil"
+renseignement = "assorti au tissu"
+quantite = "2 bobines"
+
+# Gamme de montage : une opération par entrée.
+[[gamme]]
+operation = "Décatir le tissu, vérifier le sens du gratté."
+outil = "Lave-linge, fer"
+commentaire = "Laver et sécher comme la cape le sera. Mesurer ensuite : il faut au moins 292 × 139 cm. Comparer deux coins posés côte à côte, l'un tourné bout pour bout."
+controle = "Le tissu est sec, à plat, mesuré. Même teinte dans les deux sens, sinon raccourcir la cape (voir la coupe)."
+titre = "Préparer le tissu"
+texte = [
+  "Lavez et séchez le tissu comme vous laverez la cape : un coton rétrécit au premier lavage, mieux vaut que ce soit avant la coupe.",
+  "Mesurez-le ensuite. Le plan de coupe demande au moins 2,92 m de long et 1,39 m de large, lisières comprises.",
+  "Les pièces se coupent tête-bêche : posez deux coins du tissu côte à côte, l'un tourné bout pour bout, et regardez-les à la lumière. Si la teinte change (tissu gratté ou velouté), les pièces ne peuvent pas être retournées : il faut plus de tissu ou une cape plus courte.",
+]
+
+[[gamme]]
+operation = "Couper selon le plan de coupe."
+outil = "Ciseaux, craie"
+commentaire = "Une épaisseur, endroit dessus. Côté 1 : milieu devant sur la lisière. Côté 2 : patron retourné, milieu devant en travers. Capuche ×2 tissu, ×2 doublure, en symétrie."
+controle = "Trois quarts de cercle, deux capuches, deux doublures de capuche ; crans marqués."
+titre = "Couper"
+texte = [
+  "Étalez le tissu à plat sur une seule épaisseur, endroit dessus, et posez les pièces comme sur le plan de coupe.",
+  "Le premier côté se pose avec son milieu devant le long de la lisière. Le second côté se coupe patron retourné : son milieu devant tombe alors en travers du tissu, c'est voulu.",
+  "Coupez une moitié de capuche patron à l'endroit et l'autre patron retourné, puis de même dans la doublure.",
+  "Marquez les crans d'une entaille de 3 mm au plus : milieu dos de l'encolure du dos, crans d'épaule de la capuche.",
+]
+
+[[gamme]]
+operation = "Piqûre de soutien de l'encolure."
+outil = "Piqueuse"
+commentaire = "À 3 mm hors de la ligne de couture, dans le surplus, point de 3 mm, dans le sens du milieu devant vers le milieu dos. Même chose au bas des capuches."
+controle = "L'encolure de chaque pièce garde sa longueur (côté et dos : un tiers de l'encolure chacun)."
+titre = "Tenir l'encolure"
+texte = [
+  "L'encolure est coupée en biais : elle s'allonge dès qu'on la manipule. Avant tout assemblage, piquez une ligne droite à 3 mm du bord intérieur de la couture, dans le surplus, en allant toujours du milieu devant vers le milieu dos.",
+  "Faites de même au bas des deux moitiés de capuche.",
+]
+
+[[gamme]]
+operation = "Stabiliser les bords du devant."
+outil = "Fer"
+commentaire = "Droit-fil thermocollant 10 mm sur l'envers, à 2 mm de la ligne du rentré, de l'encolure au bas, sur les deux côtés."
+controle = "Les deux bords du devant ont la même longueur et ne gondolent pas."
+titre = "Renforcer le devant"
+texte = [
+  "Un devant est coupé en droit fil, l'autre en travers : sans renfort, ils ne tomberaient pas de la même façon.",
+  "Sur l'envers de chaque côté, collez au fer le ruban thermocollant le long du milieu devant, juste à l'intérieur de la ligne du rentré, du haut jusqu'au bas.",
+]
+
+[[gamme]]
+operation = "Assembler les coutures d'épaule."
+outil = "Piqueuse, fer"
+commentaire = "Côté sur dos, endroit contre endroit, à {couture} cm, de l'encolure vers le bas. Presser à plat telle que cousue, puis ouverte."
+controle = "Encolure et bas se raccordent sans marche à la couture ; longueurs égales à 3 mm près."
+titre = "Coudre les épaules"
+texte = [
+  "Posez un côté sur le dos, endroit contre endroit, bord droit contre bord droit, encolures ensemble. Épinglez, puis piquez à {couture} cm en partant de l'encolure.",
+  "Pressez la couture à plat telle qu'elle est cousue, puis ouvrez-la au fer. Pressez en posant le fer et en le soulevant, sans le faire glisser.",
+  "Recommencez avec l'autre côté.",
+]
+
+[[gamme]]
+operation = "Border les surplus des coutures d'épaule."
+outil = "Piqueuse, fer"
+commentaire = "Biais de 3,5 cm coupé dans la doublure, cousu à 6 mm sur chaque surplus, retourné autour du bord, piqué dans le sillon. Variante : zigzag sur chaque surplus."
+controle = "Bords couverts, sans fronce ; la couture reste plate sur l'endroit."
+titre = "Finir les coutures"
+texte = [
+  "La cape n'est pas doublée et son intérieur se voit dès qu'on rejette un pan sur l'épaule : bordez chaque surplus d'un biais.",
+  "Coupez des bandes de 3,5 cm de large en biais dans la doublure. Posez-en une sur un surplus, endroit contre endroit, et piquez à 6 mm. Retournez la bande autour du bord du surplus, puis piquez dans le sillon de la première couture.",
+  "Plus simple : surfilez chaque surplus au zigzag.",
+]
+
+[[gamme]]
+operation = "Rentrés du devant."
+outil = "Piqueuse, fer"
+commentaire = "Replier 1 cm puis 2 cm sur l'envers, piquer à 1,8 cm ; s'arrêter à 10 cm du bas (fini après l'ourlet)."
+controle = "Rentrés de 2 cm réguliers, devants de même longueur."
+titre = "Border le devant"
+texte = [
+  "Sur chaque bord du devant, repliez 1 cm sur l'envers, puis encore 2 cm, et pressez.",
+  "Piquez à 1,8 cm du bord, de l'encolure jusqu'à 10 cm du bas : le bas se finira avec l'ourlet.",
+]
+
+[[gamme]]
+operation = "Préparer la capuche."
+outil = "Piqueuse, fer"
+commentaire = "Milieu dos du tissu, puis de la doublure, à {couture} cm, ouverts. Tissu sur doublure endroit contre endroit au bord du visage, piquer, dégarnir à 5 mm, retourner, presser, nervure à 6 mm. Bâtir les bas ensemble."
+controle = "La doublure ne se voit pas au bord du visage ; les crans d'épaule sont en face."
+titre = "Coudre la capuche"
+texte = [
+  "Assemblez les deux moitiés de capuche par le milieu dos, endroit contre endroit, à {couture} cm. Faites de même avec la doublure. Ouvrez les coutures au fer sur un coussin.",
+  "Posez la capuche sur la doublure, endroit contre endroit, et piquez le bord du visage. Recoupez le surplus à 5 mm, retournez, pressez en roulant la couture vers la doublure, puis surpiquez à 6 mm du bord.",
+  "Bâtissez ensemble le bas de la capuche et le bas de la doublure.",
+]
+
+[[gamme]]
+operation = "Monter la capuche sur l'encolure, poser le biais."
+outil = "Piqueuse, fer"
+commentaire = "Capuche sur l'endroit de la cape : bout du bord visage au bord fini du devant, crans sur les coutures d'épaule, milieu dos au cran. Piquer à {couture} cm. Biais de doublure de 4 cm × encolure + 3 cm, plié en deux, cousu sur la couture, rabattu sur la cape et piqué."
+controle = "Capuche centrée ; les deux devants se touchent à l'encolure ; biais plat."
+titre = "Monter la capuche"
+texte = [
+  "Posez la capuche sur l'endroit de la cape, doublure dessus. Le bout du bord du visage arrive au bord fini du devant ; les crans de la capuche tombent sur les coutures d'épaule et son milieu dos sur le cran du dos. Piquez à {couture} cm.",
+  "Coupez un biais de 4 cm de large dans la doublure, long comme l'encolure plus 3 cm. Pliez-le en deux, posez-le sur la couture, piquez par-dessus, puis rabattez-le sur l'envers de la cape, bouts rentrés, et piquez-le à plat.",
+]
+
+[[gamme]]
+operation = "Laisser pendre, égaliser le bas."
+outil = "Cintre large ou mannequin, mètre, craie"
+commentaire = "24 h suspendue : le bas en biais s'allonge. Égaliser à 100 cm sous le cou, ourlet de 2 cm compris."
+controle = "Longueur égale tout autour à 5 mm près."
+titre = "Égaliser"
+texte = [
+  "Suspendez la cape 24 heures sur un cintre large ou un mannequin : là où le bas est en biais, il descend de lui-même.",
+  "Mesurez ensuite depuis la couture d'encolure tout autour, marquez à la craie la longueur voulue plus 2 cm d'ourlet, et recoupez.",
+]
+
+[[gamme]]
+operation = "Ourlet du bas."
+outil = "Piqueuse, aiguille à main, fer"
+commentaire = "Zigzag sur le bord, fil de fronce à 1 cm, replier 2 cm en résorbant l'ampleur à la vapeur, point invisible. Finir les rentrés sur l'ourlet."
+controle = "Ourlet régulier, invisible sur l'endroit, sans fronce."
+titre = "Faire l'ourlet"
+texte = [
+  "Surfilez le bord du bas au zigzag. Piquez un grand point à 1 cm du bord : en tirant légèrement ce fil, l'ourlet arrondi se repliera sans faire de plis.",
+  "Repliez 2 cm sur l'envers, faites rétrécir l'ampleur à la vapeur, puis cousez l'ourlet à la main au point invisible.",
+  "Terminez les rentrés du devant par-dessus l'ourlet.",
+]
+
+[[gamme]]
+operation = "Fermeture et repassage final."
+outil = "Aiguille à main, fer"
+commentaire = "Broche ou agrafe au milieu devant, à l'encolure. Repassage sur l'envers, sur serviette éponge, pattemouille, sans glisser."
+controle = "Devants bord à bord fermés ; aucune trace de fer ni lustrage sur l'endroit."
+titre = "Finir"
+texte = [
+  "Cousez l'agrafe de part et d'autre du milieu devant, juste sous la couture d'encolure, ou piquez la broche dans les deux bords.",
+  "Pour le repassage final, travaillez sur l'envers, la cape posée sur une serviette éponge pour ne pas écraser le tissu, avec une pattemouille, en posant le fer sans le faire glisser.",
+]

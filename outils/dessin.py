@@ -368,9 +368,9 @@ def poncho(p):
 
 # ---------------- cape à capuche ----------------
 def cape(p):
-    """Cape en demi-cercle portée, capuche baissée : devant (bords qui se touchent, broche) et dos."""
+    """Cape en trois-quarts de cercle portée, capuche baissée : devant (bords qui se touchent, broche) et dos."""
     N = {n: q for n, q in p.points.values()}
-    r_enc = math.dist(N['O'], N['N0'])
+    r_enc = math.dist(N['O'], N['N0']) * 1.5     # rayon du demi-cercle de même encolure : les proportions du dessin
     L = math.dist(N['N0'], N['H0'])
     haut_cap = math.dist(N['cA'], N['cF'])
     larg_cap = math.dist(N['cA'], N['cR0'])
