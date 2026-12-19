@@ -4,8 +4,8 @@ Usage : python3 outils/cape/build.py [T44] [patrons/cape.sm2d]
 Gamme homme (mesures/homme/T44 à T54). Étapes et choix : patrons/cape.etapes.md.
 Modèle d'Atelier AT, pas tiré du livre ni du modèle du commerce vu par Thomas.
 
-Trois-quarts de cercle en trois pièces : dos de 135°, deux devants de 67,5°, coutures sur le haut des
-épaules, 98 cm sous le cou ; les deux devants tombent bord à bord. Les pièces tiennent dans 3 m de
+Trois-quarts de cercle en trois pièces : dos de 117°, deux devants de 76,5°, coutures au point
+d'épaule, 98 cm sous le cou ; les deux devants tombent bord à bord. Les pièces tiennent dans 3 m de
 tissu en 140 (plan de coupe : outils/cape/plan_coupe.py, patrons/cape.etapes.md). Les arcs de cercle sont des courbes
 de Bézier (poignées 4/3·tan(angle/4)·rayon : écart au cercle < 0,01 cm).
 """
@@ -26,10 +26,11 @@ V('haut_cap', 'height*0.21+3', "Hauteur de capuche, de l'encolure au sommet : pr
 V('prof_cap', 'neck_circ*0.75+3', "Profondeur de capuche, du bord du visage à l'arrière de la tête")
 
 COUTURE, OURLET, BORD = 1, 2, 3
-# Angles à plat (les 270° du trois-quarts font le tour du cou) : chaque devant porte un quart de
-# l'encolure, la couture tombe sur le haut de l'épaule ; le dos porte la moitié (Thomas, 2026-12-19).
-A = 67.5          # devant
-D = 270 - 2 * A   # dos, 135
+# Angles à plat (les 270° du trois-quarts font le tour du cou) : chaque devant porte 57 % de la
+# demi-encolure, comme la base corsage (encolure devant plus creusée que le dos) ; la couture tombe
+# au point d'épaule (comparaison du 2026-12-19 ; 67,5 / 135 la mettait 1,4 cm devant).
+A = 76.5          # devant : 57 % de la demi-encolure, comme la base corsage (10,7 devant, 8,2 dos)
+D = 270 - 2 * A   # dos, 117
 N = dict(notch=True)
 RAD = '0.0174532925'
 
@@ -93,7 +94,7 @@ b.end('cB', 'cA', 0, LONG, 'cA cB = demi-encolure de la cape, milieu dos en cB',
 b.end('cF', 'cA', 90, '#haut_cap', 'cA cF = bord visage, hauteur de capuche', 'solidLine')
 b.end('cR0', 'cA', 0, '#prof_cap', '')
 b.end('cR', 'cR0', 90, '#haut_cap*0.5', 'cR : arrière de la tête, profondeur de capuche')
-b.along('cE', 'cA', 'cB', f'#encolure*{A}/270', 'cran cE : couture d\'épaule, au quart de l\'encolure depuis cA')
+b.along('cE', 'cA', 'cB', f'#encolure*{A}/270', 'cran cE : couture d\'épaule, à 76,5/270 de l\'encolure depuis cA')
 b.chemin('cDos', [('cF', '0', '0', '#prof_cap*0.55'),
                   ('cR', '270', '#haut_cap*0.32', '#haut_cap*0.22'),
                   ('cB', '235', '(#prof_cap-' + LONG + ')*0.8+2', '0')],

@@ -46,7 +46,7 @@ def secteur(ax, ang, titre, bords, crans, fil=None):
     for a, txt in crans:
         u = (math.cos(math.radians(a)), math.sin(math.radians(a)))
         ax.plot([0, R * u[0]], [0, R * u[1]], ':', color='#a33', lw=.8)
-        ax.text(R * .72 * u[0] + 2, R * .72 * u[1], txt, color='#a33', fontsize=8.5, ha='left')
+        ax.text(R * .86 * u[0] + 2, R * .86 * u[1], txt, color='#a33', fontsize=8.5, ha='left')
     if fil is not None:  # droit fil : angle depuis le premier bord, texte
         da, txt, k = fil
         u = (math.cos(math.radians(a0 + da)), math.sin(math.radians(a0 + da)))
