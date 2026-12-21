@@ -9,33 +9,33 @@
 <variable description="Profondeur de capuche, du bord du visage à l'arrière de la tête" formula="neck_circ*0.75+3" name="#prof_cap"/></variables>
 <draftBlock name="Cape"><calculation><point id="1" name="O2" type="single" mx="0.132292" my="0.264583" showPointName="true" x="160" y="0"/>
 <point id="2" name="DA" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="270" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
-<point id="3" name="DM" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="328.5" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
-<point id="4" name="DB" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="387.0" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
+<point id="3" name="DM" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="330.0" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
+<point id="4" name="DB" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="390" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
 <point id="5" name="HA" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="270" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
-<point id="6" name="HM" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="328.5" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
-<point id="7" name="HB" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="387.0" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
+<point id="6" name="HM" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="330.0" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
+<point id="7" name="HB" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="1" angle="390" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
 <line id="8" firstPoint="2" secondPoint="5" lineColor="black" lineType="solidLine" lineWeight="0.35"/>
 <line id="9" firstPoint="4" secondPoint="7" lineColor="black" lineType="solidLine" lineWeight="0.35"/>
 <line id="10" firstPoint="3" secondPoint="6" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
-<spline id="11" type="simpleInteractive" point1="2" point4="3" angle1="270+90" length1="4/3*tan((328.5-(270))/4*0.0174532925)*#r_enc" angle2="328.5-90" length2="4/3*tan((328.5-(270))/4*0.0174532925)*#r_enc" color="black" lineWeight="0.35" penStyle="solidLine"/>
-<spline id="12" type="simpleInteractive" point1="3" point4="4" angle1="328.5+90" length1="4/3*tan((387.0-(328.5))/4*0.0174532925)*#r_enc" angle2="387.0-90" length2="4/3*tan((387.0-(328.5))/4*0.0174532925)*#r_enc" color="black" lineWeight="0.35" penStyle="solidLine"/>
-<spline id="13" type="simpleInteractive" point1="5" point4="6" angle1="270+90" length1="4/3*tan((328.5-(270))/4*0.0174532925)*#rayon" angle2="328.5-90" length2="4/3*tan((328.5-(270))/4*0.0174532925)*#rayon" color="black" lineWeight="0.35" penStyle="solidLine"/>
-<spline id="14" type="simpleInteractive" point1="6" point4="7" angle1="328.5+90" length1="4/3*tan((387.0-(328.5))/4*0.0174532925)*#rayon" angle2="387.0-90" length2="4/3*tan((387.0-(328.5))/4*0.0174532925)*#rayon" color="black" lineWeight="0.35" penStyle="solidLine"/>
+<spline id="11" type="simpleInteractive" point1="2" point4="3" angle1="270+90" length1="4/3*tan((330.0-(270))/4*0.0174532925)*#r_enc" angle2="330.0-90" length2="4/3*tan((330.0-(270))/4*0.0174532925)*#r_enc" color="black" lineWeight="0.35" penStyle="solidLine"/>
+<spline id="12" type="simpleInteractive" point1="3" point4="4" angle1="330.0+90" length1="4/3*tan((390-(330.0))/4*0.0174532925)*#r_enc" angle2="390-90" length2="4/3*tan((390-(330.0))/4*0.0174532925)*#r_enc" color="black" lineWeight="0.35" penStyle="solidLine"/>
+<spline id="13" type="simpleInteractive" point1="5" point4="6" angle1="270+90" length1="4/3*tan((330.0-(270))/4*0.0174532925)*#rayon" angle2="330.0-90" length2="4/3*tan((330.0-(270))/4*0.0174532925)*#rayon" color="black" lineWeight="0.35" penStyle="solidLine"/>
+<spline id="14" type="simpleInteractive" point1="6" point4="7" angle1="330.0+90" length1="4/3*tan((390-(330.0))/4*0.0174532925)*#rayon" angle2="390-90" length2="4/3*tan((390-(330.0))/4*0.0174532925)*#rayon" color="black" lineWeight="0.35" penStyle="solidLine"/>
 <point id="26" name="O" type="single" mx="0.132292" my="0.264583" showPointName="true" x="0" y="0"/>
 <point id="27" name="N0" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="26" angle="270" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
-<point id="28" name="NS" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="26" angle="346.5" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
+<point id="28" name="NS" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="26" angle="345" length="#r_enc" lineColor="black" lineType="none" lineWeight="0.35"/>
 <point id="29" name="H0" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="26" angle="270" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
-<point id="30" name="HS" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="26" angle="346.5" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
+<point id="30" name="HS" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="26" angle="345" length="#rayon" lineColor="black" lineType="dashLine" lineWeight="0.35"/>
 <line id="31" firstPoint="27" secondPoint="29" lineColor="black" lineType="solidLine" lineWeight="0.35"/>
 <line id="32" firstPoint="28" secondPoint="30" lineColor="black" lineType="solidLine" lineWeight="0.35"/>
-<spline id="33" type="simpleInteractive" point1="27" point4="28" angle1="270+90" length1="4/3*tan((346.5-(270))/4*0.0174532925)*#r_enc" angle2="346.5-90" length2="4/3*tan((346.5-(270))/4*0.0174532925)*#r_enc" color="black" lineWeight="0.35" penStyle="solidLine"/>
-<spline id="34" type="simpleInteractive" point1="29" point4="30" angle1="270+90" length1="4/3*tan((346.5-(270))/4*0.0174532925)*#rayon" angle2="346.5-90" length2="4/3*tan((346.5-(270))/4*0.0174532925)*#rayon" color="black" lineWeight="0.35" penStyle="solidLine"/>
+<spline id="33" type="simpleInteractive" point1="27" point4="28" angle1="270+90" length1="4/3*tan((345-(270))/4*0.0174532925)*#r_enc" angle2="345-90" length2="4/3*tan((345-(270))/4*0.0174532925)*#r_enc" color="black" lineWeight="0.35" penStyle="solidLine"/>
+<spline id="34" type="simpleInteractive" point1="29" point4="30" angle1="270+90" length1="4/3*tan((345-(270))/4*0.0174532925)*#rayon" angle2="345-90" length2="4/3*tan((345-(270))/4*0.0174532925)*#rayon" color="black" lineWeight="0.35" penStyle="solidLine"/>
 <point id="42" name="cA" type="single" mx="0.132292" my="0.264583" showPointName="true" x="320" y="0"/>
 <point id="43" name="cB" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="42" angle="0" length="#encolure/2" lineColor="black" lineType="solidLine" lineWeight="0.35"/>
 <point id="44" name="cF" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="42" angle="90" length="#haut_cap" lineColor="black" lineType="solidLine" lineWeight="0.35"/>
 <point id="45" name="cR0" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="42" angle="0" length="#prof_cap" lineColor="black" lineType="none" lineWeight="0.35"/>
 <point id="46" name="cR" type="endLine" mx="0.132292" my="0.264583" showPointName="true" basePoint="45" angle="90" length="#haut_cap*0.5" lineColor="black" lineType="none" lineWeight="0.35"/>
-<point id="47" name="cE" type="alongLine" mx="0.132292" my="0.264583" showPointName="true" firstPoint="42" secondPoint="43" length="#encolure*76.5/270" lineColor="black" lineType="none" lineWeight="0.35"/>
+<point id="47" name="cE" type="alongLine" mx="0.132292" my="0.264583" showPointName="true" firstPoint="42" secondPoint="43" length="#encolure*75/270" lineColor="black" lineType="none" lineWeight="0.35"/>
 <spline id="48" type="pathInteractive" color="black" lineWeight="0.35" penStyle="solidLine"><pathPoint pSpline="44" angle1="(0)+180" length1="0" angle2="0" length2="#prof_cap*0.55"/><pathPoint pSpline="46" angle1="(270)+180" length1="#haut_cap*0.32" angle2="270" length2="#haut_cap*0.22"/><pathPoint pSpline="43" angle1="(235)+180" length1="(#prof_cap-#encolure/2)*0.8+2" angle2="235" length2="0"/></spline></calculation><modeling><point id="15" idObject="2" inUse="true" type="modeling" mx="0.132292" my="0.264583" showPointName="true"/>
 <spline id="16" idObject="11" inUse="true" type="modelingSpline"/>
 <point id="17" idObject="3" inUse="true" type="modeling" mx="0.132292" my="0.264583" showPointName="true"/>

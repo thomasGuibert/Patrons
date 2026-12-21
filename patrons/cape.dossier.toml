@@ -67,12 +67,12 @@ quantite = "2 bobines"
 [[gamme]]
 operation = "Décatir le tissu, vérifier le sens du gratté."
 outil = "Lave-linge, fer"
-commentaire = "Laver et sécher comme la cape le sera. Mesurer ensuite : il faut au moins 296 × 139 cm. Comparer deux coins posés côte à côte, l'un tourné bout pour bout."
+commentaire = "Laver et sécher comme la cape le sera. Mesurer ensuite : il faut au moins 295 × 139 cm. Comparer deux coins posés côte à côte, l'un tourné bout pour bout."
 controle = "Le tissu est sec, à plat, mesuré. Même teinte dans les deux sens, sinon raccourcir la cape (voir la coupe)."
 titre = "Préparer le tissu"
 texte = [
   "Lavez et séchez le tissu comme vous laverez la cape : un coton rétrécit au premier lavage, mieux vaut que ce soit avant la coupe.",
-  "Mesurez-le ensuite. Le plan de coupe demande au moins 2,96 m de long et 1,39 m de large, lisières comprises.",
+  "Mesurez-le ensuite. Le plan de coupe demande au moins 2,95 m de long et 1,39 m de large, lisières comprises.",
   "Les pièces se coupent tête-bêche : posez deux coins du tissu côte à côte, l'un tourné bout pour bout, et regardez-les à la lumière. Si la teinte change (tissu gratté ou velouté), les pièces ne peuvent pas être retournées : il faut plus de tissu ou une cape plus courte.",
 ]
 
@@ -94,7 +94,7 @@ texte = [
 operation = "Piqûre de soutien de l'encolure."
 outil = "Piqueuse"
 commentaire = "À 3 mm hors de la ligne de couture, dans le surplus, point de 3 mm, dans le sens du milieu devant vers le milieu dos. Même chose au bas des capuches."
-controle = "L'encolure de chaque pièce garde sa longueur (devant : 28 % de l'encolure, dos : 43 %)."
+controle = "L'encolure de chaque pièce garde sa longueur (devant : 28 % de l'encolure, dos : 44 %)."
 titre = "Tenir l'encolure"
 texte = [
   "L'encolure est coupée en biais : elle s'allonge dès qu'on la manipule. Avant tout assemblage, piquez une ligne droite à 3 mm du bord intérieur de la couture, dans le surplus, en allant toujours du milieu devant vers le milieu dos.",

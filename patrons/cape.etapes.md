@@ -17,6 +17,7 @@ doublée. Dossier technique et gamme de montage : `patrons/cape.dossier.toml`.
   98 cm pour tenir dans 3 m. Plan de traçage ajouté.
 - 2026-12-19 : comparée à la base corsage, la couture tombait 1,4 cm devant le point d'épaule
   (l'encolure devant est plus longue que le dos : 10,7 contre 8,2 en 44). Dos 117°, devants 76,5°.
+- 2026-12-21 (Thomas) : arrondi à dos 120°, devants 75° (couture 0,4 cm devant le point d'épaule).
 - 2026-12-21 : 97 cm, pour que toutes les tailles tiennent dans 3 m. Thomas : cou 41 sur la tunique
   (taille 46), tour d'épaules 120.
 
@@ -31,10 +32,10 @@ doublée. Dossier technique et gamme de montage : `patrons/cape.dossier.toml`.
 | `#haut_cap` | stature × 0,21 + 3 = 38,7 | Capuche profonde, qui couvre le front. |
 | `#prof_cap` | tour de cou × 0,75 + 3 = 31,5 | Profondeur, du bord du visage à l'arrière de la tête. |
 
-Découpe 76,5° + 117° + 76,5° à plat : une fois portée, les 270° à plat font 360° autour du cou.
-Chaque devant porte 57 % de la demi-encolure, comme l'encolure devant de la base corsage (tome 2,
+Découpe 75° + 120° + 75° à plat : une fois portée, les 270° à plat font 360° autour du cou.
+Chaque devant porte 56 % de la demi-encolure, presque comme l'encolure devant de la base corsage (tome 2,
 p. 64, appliquée aux mesures homme : devant 10,7, dos 8,2 en 44) : les coutures tombent **au point
-d'épaule**. (67,5 + 135 + 67,5 les mettait 1,4 cm devant ; 180 + 45 + 45, 5 cm devant.)
+d'épaule** à 0,4 cm près (76,5 + 117 la mettrait pile dessus ; 67,5 + 135 + 67,5 les mettait 1,4 cm devant ; 180 + 45 + 45, 5 cm devant.)
 
 Épaules : le trois-quarts de cercle porté est un cône à 41° sous l'horizontale (cos 41,4° = 0,75),
 plus pentu que l'épaule (≈ 20°) : la cape repose sur le bout des épaules et tombe de là. À 10 cm
@@ -49,15 +50,15 @@ Fermeture : broche ou agrafe au milieu devant, à l'encolure, sans croisure.
 (lignes de coupe) en gardant leur droit fil et donne la longueur utilisée. Plan en 140 cm :
 `patrons/cape.plan-coupe.png`.
 
-- Une seule épaisseur, endroit dessus. **292 cm utilisés en 140 × 300 en 44, 295 en 54** (lisière de 1 cm),
+- Une seule épaisseur, endroit dessus. **291 cm utilisés en 140 × 300 en 44, 294 en 54** (lisière de 1 cm),
   capuches comprises.
 - Droit fil : les deux devants ont leur milieu devant le long d'une lisière (le second retourné).
   Le dos, large de 2 m, ne tient pas droit dans 140 : il est posé de biais, une couture d'épaule à
   15° du droit fil (flèche `grain_rot=105`, parallèle aux lisières sur le plan), son milieu dos à
-  43,5°, presque plein biais. Il s'allongera plus au milieu dos qu'aux épaules : l'égalisation après
+  45°, plein biais. Il s'allongera plus au milieu dos qu'aux épaules : l'égalisation après
   24 h de suspension le rattrape.
 - À 98 cm, ça ne tient plus à partir du 46 (le dos ne passe plus dans la laize avec son droit fil).
-- **Tissu lavé avant la mesure** (coton) : il faut au moins 296 × 139 cm.
+- **Tissu lavé avant la mesure** (coton) : il faut au moins 295 × 139 cm.
 - **Sens du gratté** : le dos est tourné par rapport aux devants. Sur un tissu à sens (moleskine
   grattée, velours), vérifier la teinte dans les deux sens avant de couper.
 
@@ -76,7 +77,7 @@ les devants sont à retracer.
 ## 1. Dos (×1)
 
 1. O2 : centre du cercle (hors pièce).
-2. DA, DM, DB : encolure de rayon `#r_enc` à 270°, 328,5° (milieu dos, cran) et 387°.
+2. DA, DM, DB : encolure de rayon `#r_enc` à 270°, 330° (milieu dos, cran) et 390°.
 3. HA, HM, HB : bas, rayon `#rayon`, aux mêmes angles.
 4. Coutures d'épaule DA HA et DB HB, droites. Encolure et bas : arcs de cercle (Bézier, poignées
    4/3·tan(angle/4)·rayon, écart au cercle < 0,01 cm).
@@ -84,12 +85,12 @@ les devants sont à retracer.
 ## 2. Devant (×2, en miroir)
 
 1. O : centre du cercle (hors pièce).
-2. N0 (milieu devant, 270°), NS (couture d'épaule, 346,5°) à `#r_enc` ; H0, HS au bas.
+2. N0 (milieu devant, 270°), NS (couture d'épaule, 345°) à `#r_enc` ; H0, HS au bas.
 3. Milieu devant N0 H0 et couture d'épaule NS HS, droits ; encolure et bas en arcs.
 
 ## 3. Capuche (×2 tissu, ×2 doublure)
 
-- cA cB = demi-encolure de la cape ; cran cE à `#encolure` × 76,5/270 depuis cA, sur la couture d'épaule ;
+- cA cB = demi-encolure de la cape ; cran cE à `#encolure` × 75/270 depuis cA, sur la couture d'épaule ;
   cB sur le cran du milieu dos DM.
 - cA cF = bord visage, `#haut_cap` ; cR à `#prof_cap` de cA, à mi-hauteur ;
 - milieu dos cF–cR–cB : horizontal au sommet, vertical à l'arrière, rentrant vers la nuque.
