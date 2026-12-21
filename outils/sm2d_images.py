@@ -728,7 +728,7 @@ def vues_dessin(p):
         return dessin.pantalon(p)
     if {'Q0', 'cA', 'mA', 'Fnd'} <= noms:
         return dessin.poncho(p)
-    if {'N0', 'NB', 'HB', 'cA'} <= noms:
+    if {'N0', 'NS', 'DM', 'cA'} <= noms:
         return dessin.cape(p)
     if {'LT', 'RT', 'LA', 'RA', 'Mc'} <= noms:
         return dessin.guetre(p)

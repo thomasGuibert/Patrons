@@ -65,6 +65,7 @@ LIBELLES = {
     'bust_circ': 'Tour de poitrine', 'waist_circ': 'Tour de taille', 'hip_circ': 'Tour de hanches',
     'neck_circ': "Tour d'encolure", 'height_waist_side': 'Hauteur taille-sol',
     'arm_shoulder_tip_to_wrist': 'Longueur de bras', 'leg_crotch_to_floor': 'Hauteur entrejambe-sol',
+    'height': 'Stature',
 }
 
 
@@ -738,8 +739,9 @@ def dossier(svg, sm2d, dst, montage='pro', mesures=None, taille=None, gamme=None
             q = f.get('quantite', '')
         E += [Paragraph('<b>%s</b> : %s%s' % (f['designation'], f['renseignement'], ('. <font name="Mesure">%s</font>' % q) if q else ''),
                         S['liste'], bulletText='·')]
-    E += [Spacer(1, 3), paragraphe('Métrage calculé pour la %s, tissu plié en deux, avec une marge de 10 %%.'
-                                   % (libelle.lower() if not sur_mesure else 'taille sur mesure'), 'note')]
+    if any(f.get('metrage') for f in D.get('fournitures', [])):
+        E += [Spacer(1, 3), paragraphe('Métrage calculé pour la %s, tissu plié en deux, avec une marge de 10 %%.'
+                                       % (libelle.lower() if not sur_mesure else 'taille sur mesure'), 'note')]
     E += [Paragraph('Le dossier', S['h'])]
     for t in ('Les informations et le tableau des mesures', 'La coupe, le matériel et les fournitures',
               'Le plan des valeurs de couture et la nomenclature',

@@ -106,9 +106,12 @@ def angles_courbe(pcs, c):
             res.append((pire[0], f'{piece} {proche(p, idx[pire[1]])}'))
     raccords = list(zip(tr, tr[1:])) + ([(tr[-1], tr[0])] if c.get('fermee') else [])
     for (p1, _, b1), (p2, a2, _) in raccords:
+        if (p1, b1) == (p2, a2):
+            # même point d'une même pièce (courbe coupée en deux tronçons) : pas de coin, 180° à lui seul
+            res.append((abs(angle_interieur(pcs[p1], b1) - 180), f'{p1} {b1}'))
+            continue
         somme = angle_interieur(pcs[p1], b1) + angle_interieur(pcs[p2], a2)
-        lieu = f'{p1} {b1}' if (p1, b1) == (p2, a2) else f'raccord {p1} {b1} / {p2} {a2}'
-        res.append((abs(somme - 180), lieu))
+        res.append((abs(somme - 180), f'raccord {p1} {b1} / {p2} {a2}'))
     for cle, (piece, pt) in (('pli_debut', (tr[0][0], tr[0][1])), ('pli_fin', (tr[-1][0], tr[-1][2]))):
         if c.get(cle):
             res.append((abs(2 * angle_interieur(pcs[piece], pt) - 180), f'pli {piece} {pt}'))
