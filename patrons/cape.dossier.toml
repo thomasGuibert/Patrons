@@ -7,7 +7,7 @@
 
 titre = "Cape à capuche"
 reference = "Réf. 106"
-description = """Une cape en trois-quarts de cercle, à capuche doublée, qui tombe à 98 cm sous le \
+description = """Une cape en trois-quarts de cercle, à capuche doublée, qui tombe à 97 cm sous le \
 cou. Trois pièces, un grand dos et deux devants, assemblées sur le haut des épaules : les deux \
 devants tombent bord à bord jusqu'en bas et se ferment au cou par une broche ou une agrafe. \
 L'intérieur des coutures est bordé, pour rester net quand on rejette un pan sur l'épaule."""
@@ -67,12 +67,12 @@ quantite = "2 bobines"
 [[gamme]]
 operation = "Décatir le tissu, vérifier le sens du gratté."
 outil = "Lave-linge, fer"
-commentaire = "Laver et sécher comme la cape le sera. Mesurer ensuite : il faut au moins 297 × 139 cm. Comparer deux coins posés côte à côte, l'un tourné bout pour bout."
+commentaire = "Laver et sécher comme la cape le sera. Mesurer ensuite : il faut au moins 296 × 139 cm. Comparer deux coins posés côte à côte, l'un tourné bout pour bout."
 controle = "Le tissu est sec, à plat, mesuré. Même teinte dans les deux sens, sinon raccourcir la cape (voir la coupe)."
 titre = "Préparer le tissu"
 texte = [
   "Lavez et séchez le tissu comme vous laverez la cape : un coton rétrécit au premier lavage, mieux vaut que ce soit avant la coupe.",
-  "Mesurez-le ensuite. Le plan de coupe demande au moins 2,97 m de long et 1,39 m de large, lisières comprises.",
+  "Mesurez-le ensuite. Le plan de coupe demande au moins 2,96 m de long et 1,39 m de large, lisières comprises.",
   "Les pièces se coupent tête-bêche : posez deux coins du tissu côte à côte, l'un tourné bout pour bout, et regardez-les à la lumière. Si la teinte change (tissu gratté ou velouté), les pièces ne peuvent pas être retournées : il faut plus de tissu ou une cape plus courte.",
 ]
 
@@ -173,7 +173,7 @@ texte = [
 [[gamme]]
 operation = "Laisser pendre, égaliser le bas."
 outil = "Cintre large ou mannequin, mètre, craie"
-commentaire = "24 h suspendue : le bas en biais s'allonge. Égaliser à 98 cm sous le cou, ourlet de 2 cm compris."
+commentaire = "24 h suspendue : le bas en biais s'allonge. Égaliser à 97 cm sous le cou, ourlet de 2 cm compris."
 controle = "Longueur égale tout autour à 5 mm près."
 titre = "Égaliser"
 texte = [

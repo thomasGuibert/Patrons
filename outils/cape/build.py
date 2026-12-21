@@ -5,7 +5,7 @@ Gamme homme (mesures/homme/T44 à T54). Étapes et choix : patrons/cape.etapes.m
 Modèle d'Atelier AT, pas tiré du livre ni du modèle du commerce vu par Thomas.
 
 Trois-quarts de cercle en trois pièces : dos de 117°, deux devants de 76,5°, coutures au point
-d'épaule, 98 cm sous le cou ; les deux devants tombent bord à bord. Les pièces tiennent dans 3 m de
+d'épaule, 97 cm sous le cou ; les deux devants tombent bord à bord. Les pièces tiennent dans 3 m de
 tissu en 140 (plan de coupe : outils/cape/plan_coupe.py, patrons/cape.etapes.md). Les arcs de cercle sont des courbes
 de Bézier (poignées 4/3·tan(angle/4)·rayon : écart au cercle < 0,01 cm).
 """
@@ -20,7 +20,7 @@ f = Fichier(f'../mesures/homme/{T}.smms')
 V = f.var
 V('encolure', 'neck_circ+4', "Tour d'encolure de la cape : tour de cou + 4 cm, pour passer sur le col de la tunique")
 V('r_enc', '#encolure/(1.5*3.14159265)', "Rayon d'encolure : en trois-quarts de cercle, l'encolure fait les trois quarts d'un tour de ce rayon")
-V('longueur', 98, "Longueur, de l'encolure au bas : 1 m demandé par Thomas (2026-12-19), 98 pour tenir dans 3 m de 140 avec les coutures sur l'épaule")
+V('longueur', 97, "Longueur, de l'encolure au bas : 1 m demandé par Thomas (2026-12-19), 97 pour tenir dans 3 m de 140 dans toutes les tailles (98 ne tient qu'en 44)")
 V('rayon', '#r_enc+#longueur', "Rayon du bas de la cape")
 V('haut_cap', 'height*0.21+3', "Hauteur de capuche, de l'encolure au sommet : profonde, pour couvrir le front")
 V('prof_cap', 'neck_circ*0.75+3', "Profondeur de capuche, du bord du visage à l'arrière de la tête")

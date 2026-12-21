@@ -17,6 +17,8 @@ doublée. Dossier technique et gamme de montage : `patrons/cape.dossier.toml`.
   98 cm pour tenir dans 3 m. Plan de traçage ajouté.
 - 2026-12-19 : comparée à la base corsage, la couture tombait 1,4 cm devant le point d'épaule
   (l'encolure devant est plus longue que le dos : 10,7 contre 8,2 en 44). Dos 117°, devants 76,5°.
+- 2026-12-21 : 97 cm, pour que toutes les tailles tiennent dans 3 m. Thomas : cou 41 sur la tunique
+  (taille 46), tour d'épaules 120.
 
 ## Choix de modèle (à valider à l'essayage)
 
@@ -24,7 +26,7 @@ doublée. Dossier technique et gamme de montage : `patrons/cape.dossier.toml`.
 | --- | --- | --- |
 | `#encolure` | tour de cou + 4 = 42 | La cape passe sur le col officier de la tunique. |
 | `#r_enc` | encolure / (1,5 π) = 8,9 | Trois-quarts de cercle : l'encolure fait les trois quarts d'un tour de ce rayon. |
-| `#longueur` | 98 | Thomas voulait 1 m ; 98 est le plus long qui tient dans 3 m de 140 avec ces trois pièces. |
+| `#longueur` | 97 | Thomas voulait 1 m ; 97 est le plus long qui tient dans 3 m de 140 dans toutes les tailles (98 ne tient qu'en 44). |
 | `#rayon` | `#r_enc` + `#longueur` = 106,9 | Rayon du bas. |
 | `#haut_cap` | stature × 0,21 + 3 = 38,7 | Capuche profonde, qui couvre le front. |
 | `#prof_cap` | tour de cou × 0,75 + 3 = 31,5 | Profondeur, du bord du visage à l'arrière de la tête. |
@@ -47,15 +49,15 @@ Fermeture : broche ou agrafe au milieu devant, à l'encolure, sans croisure.
 (lignes de coupe) en gardant leur droit fil et donne la longueur utilisée. Plan en 140 cm :
 `patrons/cape.plan-coupe.png`.
 
-- Une seule épaisseur, endroit dessus. **296 cm utilisés en 140 × 300** (lisière de 1 cm),
+- Une seule épaisseur, endroit dessus. **292 cm utilisés en 140 × 300 en 44, 295 en 54** (lisière de 1 cm),
   capuches comprises.
 - Droit fil : les deux devants ont leur milieu devant le long d'une lisière (le second retourné).
   Le dos, large de 2 m, ne tient pas droit dans 140 : il est posé de biais, une couture d'épaule à
   15° du droit fil (flèche `grain_rot=105`, parallèle aux lisières sur le plan), son milieu dos à
   43,5°, presque plein biais. Il s'allongera plus au milieu dos qu'aux épaules : l'égalisation après
   24 h de suspension le rattrape.
-- 4 cm de marge seulement : à 100 cm, ça ne tient plus.
-- **Tissu lavé avant la mesure** (coton) : il faut au moins 297 × 139 cm.
+- À 98 cm, ça ne tient plus à partir du 46 (le dos ne passe plus dans la laize avec son droit fil).
+- **Tissu lavé avant la mesure** (coton) : il faut au moins 296 × 139 cm.
 - **Sens du gratté** : le dos est tourné par rapport aux devants. Sur un tissu à sens (moleskine
   grattée, velours), vérifier la teinte dans les deux sens avant de couper.
 
@@ -121,6 +123,6 @@ dans les six tailles ; calcul hors Seamly identique à l'export Seamly Linux (0,
 ## Questions ouvertes
 
 1. Stature : le tableau homme donne 170 cm dans toutes les tailles ; la longueur est fixée à
-   98 cm, à ajuster avec la hauteur nuque-sol réelle.
+   97 cm, à ajuster avec la hauteur nuque-sol réelle.
 2. Teinte de la moleskine dans les deux sens (test de Thomas).
 3. Capuche : taille à vérifier à l'essayage (toile).

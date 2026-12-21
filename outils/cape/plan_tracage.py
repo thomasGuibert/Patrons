@@ -1,7 +1,7 @@
 """Plan de traçage de la cape : les cotes pour tracer le dos et les devants directement sur le tissu,
 au compas à ficelle, sans imprimer le patron. Valeurs tirées des variables de outils/cape/build.py.
 
-Usage : python3 outils/cape/plan_tracage.py [T44] [image.png]
+Usage : python3 outils/cape/plan_tracage.py [T44] [image.png] [longueur, pour un tracé personnel]
 """
 import math, os, re, sys
 import matplotlib
@@ -14,7 +14,7 @@ sortie = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RACINE, 'patrons', '
 build = open(os.path.join(RACINE, 'outils', 'cape', 'build.py'), encoding='utf-8').read()
 smms = open(os.path.join(RACINE, 'mesures', 'homme', T + '.smms'), encoding='utf-8').read()
 cou = float(re.search(r'<m base="([-\d.]+)"[^>]*name="neck_circ"', smms).group(1))
-L = float(re.search(r"V\('longueur', ([\d.]+),", build).group(1))
+L = float(sys.argv[3]) if len(sys.argv) > 3 else float(re.search(r"V\('longueur', ([\d.]+),", build).group(1))
 A = float(re.search(r'^A = ([\d.]+)', build, re.M).group(1))
 COUTURE, OURLET, BORD = (float(x) for x in re.search(r'COUTURE, OURLET, BORD = ([\d.]+), ([\d.]+), ([\d.]+)', build).groups())
 D = 270 - 2 * A
@@ -71,7 +71,7 @@ secteur(axes[0], D, '1. Dos (×1) : %s°' % c(D), (('couture d\'épaule', COUTUR
         fil=(FIL_DOS, 'droit fil, parallèle aux lisières :\n%s° depuis la couture d\'épaule ;\nà 100 cm de O, %s cm\nde la couture à 100 cm' % (c(FIL_DOS), c(corde(FIL_DOS))), .75))
 secteur(axes[1], A, '2. Devant (×2, le second en miroir) : %s°' % c(A), (('milieu devant (rentré)', BORD), ('couture d\'épaule', COUTURE)), [],
         fil=(0, 'droit fil :\nmilieu devant\nle long de la lisière', .5))
-fig.suptitle('Cape, taille %s : plan de traçage sur le tissu' % T[1:], fontsize=14)
+fig.suptitle('Cape, taille %s, %s cm sous le cou : plan de traçage sur le tissu' % (T[1:], c(L)), fontsize=14)
 fig.text(0.5, 0.035,
          'Trait plein : ligne de couture. Tirets : ligne de coupe. Depuis O, au compas à ficelle : encolure %s cm (coupe %s), bas %s cm (coupe %s, ourlet compris).\n'
          'Tracer d\'abord les deux bords droits depuis O, en vérifiant l\'ouverture par la corde à 100 cm, puis les deux arcs ; ajouter enfin les marges des bords droits en parallèle.\n'

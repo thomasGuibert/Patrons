@@ -133,7 +133,7 @@ export const patrons: Patron[] = [
     dossier: true,
     caracteristiques: [
       { libelle: "Pièces", valeur: "Dos, devant ×2, capuche ×2, doublure de capuche ×2" },
-      { libelle: "Longueur", valeur: "98 cm sous le cou" },
+      { libelle: "Longueur", valeur: "97 cm sous le cou" },
       { libelle: "Tissu", valeur: "Moleskine, drap de laine ou laine bouillie, 300 à 450 g/m² : 3 m en 140 ou 150 cm" },
       { libelle: "Doublure", valeur: "0,7 m de coton ou lin léger, pour la capuche et les biais" },
       { libelle: "Fournitures", valeur: "Broche ou agrafe en cuir, 2,2 m de droit-fil thermocollant" },

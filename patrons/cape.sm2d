@@ -3,7 +3,7 @@
 <!--Généré par un script (fil Concevoir l'ensemble médiéval), puis modifiable dans Seamly2D.-->
 <version>0.7.4</version><unit>cm</unit><description/><notes/><patternLabel><line alignment="1" bold="true" italic="false" sfIncrement="3" text="CAPE"/><line alignment="4" bold="false" italic="true" sfIncrement="0" text="T%size%"/><line alignment="4" bold="false" italic="false" sfIncrement="0" text="%pName%"/></patternLabel><measurements>../mesures/homme/T44.smms</measurements><variables><variable description="Tour d'encolure de la cape : tour de cou + 4 cm, pour passer sur le col de la tunique" formula="neck_circ+4" name="#encolure"/>
 <variable description="Rayon d'encolure : en trois-quarts de cercle, l'encolure fait les trois quarts d'un tour de ce rayon" formula="#encolure/(1.5*3.14159265)" name="#r_enc"/>
-<variable description="Longueur, de l'encolure au bas : 1 m demandé par Thomas (2026-12-19), 98 pour tenir dans 3 m de 140 avec les coutures sur l'épaule" formula="98" name="#longueur"/>
+<variable description="Longueur, de l'encolure au bas : 1 m demandé par Thomas (2026-12-19), 97 pour tenir dans 3 m de 140 dans toutes les tailles (98 ne tient qu'en 44)" formula="97" name="#longueur"/>
 <variable description="Rayon du bas de la cape" formula="#r_enc+#longueur" name="#rayon"/>
 <variable description="Hauteur de capuche, de l'encolure au sommet : profonde, pour couvrir le front" formula="height*0.21+3" name="#haut_cap"/>
 <variable description="Profondeur de capuche, du bord du visage à l'arrière de la tête" formula="neck_circ*0.75+3" name="#prof_cap"/></variables>
